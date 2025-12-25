@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Builders Website</title>
+    <style>
+           :root{
+  --nav-bg: #0f4a60;        /* dark teal from your screenshot */
+  --accent: #2237b0;        /* blue for buttons */
+  --accent-2: #1f3f60;
+  --muted: #8d8d8d;
+  --radius: 14px;
+  --container-w: 1120px;
+  --gutter: 24px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+        /* hero */
+.hero{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  padding:40px 0 80px;
+}
+.hero-left{
+  flex:1;
+}
+.hero-left h1{
+  font-size:48px;
+  margin:0 0 12px;
+}
+.hero-left p{font-size:18px;color:var(--muted)}
+.hero-actions{margin-top:18px;display:flex;gap:12px}
+.btn{
+  display:inline-block;
+  padding:12px 26px;
+  background:#fff;
+  color:var(--accent-2);
+  border-radius:32px;
+  text-decoration:none;
+  font-weight:700;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+.btn-outline{border:2px solid var(--accent-2);background:transparent;color:var(--accent-2)}
+.btn-primary{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:14px 30px;
+  border-radius:30px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* auth page (login & signup) */
+.auth-page{padding:40px 0}
+.auth-wrapper{
+  display:flex;
+  gap:48px;
+  align-items:stretch;
+  padding:40px 0;
+}
+.auth-image{
+  flex:0 0 48%;
+  background:#f7f7f7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  border-radius:6px;
+}
+.auth-image img{width:100%; height:auto; display:block; border-radius:4px}
+
+.auth-form{
+  flex:1;
+  padding:20px 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.auth-title{
+  font-size:44px;
+  margin:10px 0 26px;
+  text-align:left;
+}
+
+/* form elements */
+.form-label{
+  display:block;
+  font-weight:800;
+  font-size:20px;
+  margin:14px 0 8px;
+}
+.form-input{
+  width:100%;
+  padding:20px 18px;
+  border-radius:18px;
+  border:2px solid #222;
+  font-size:16px;
+  outline:none;
+  transition:box-shadow .15s, border-color .15s;
+}
+.form-input:focus{
+  box-shadow:0 6px 14px rgba(34,55,176,0.12);
+  border-color:var(--accent);
+}
+
+/* extra bits */
+.form-meta{margin:12px 0 18px}
+.forgot{color:var(--muted); text-decoration:none}
+.checkbox{display:inline-flex; align-items:center; gap:8px; margin:12px 0; font-size:15px}
+
+/* muted text */
+.muted{color:var(--muted); margin-top:14px}
+/* responsiveness */
+@media (max-width: 900px){
+  .hero{flex-direction:column-reverse; padding-bottom:40px}
+  .hero-image img{width:100%;height:auto}
+  .auth-wrapper{flex-direction:column}
+  .auth-image{flex-basis:auto; width:100%}
+  .auth-form{padding:18px 8px}
+  .auth-title{text-align:center}
+  .main-nav{gap:10px; font-size:14px}
+}
+
+/* small screens */
+@media (max-width: 520px){
+  .header-inner{padding:12px}
+  .logo-img{height:36px}
+  .auth-title{font-size:36px}
+  .form-input{padding:16px}
+  .btn-primary{width:100%}
+}
+    </style>
+</head>
+<body>
+    <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="images/logo.png" alt="logo" class="logo-img" />
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="career.html" class="nav-link">Career</a>
+        <a href="about.html" class="nav-link">About us</a>
+        <a href="contact.html" class="nav-link">Contact us</a>
+        <a href="login.html" class="nav-cta">Login</a>
+        <a href="signup.html" class="nav-cta nav-cta--alt">Signup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-wrapper container">
+      <div class="auth-image" aria-hidden="true">
+        <!-- replace with your left-side login illustration -->
+        <img src="Rectangle 49.png" alt="" />
+      </div>
+
+      <div class="auth-form">
+        <h2 class="auth-title">Login</h2>
+
+        <form id="loginForm" class="form" action="#" novalidate>
+          <label for="email" class="form-label">Email Address</label>
+          <input id="email" name="email" type="email" class="form-input" required />
+
+          <label for="password" class="form-label">Password</label>
+          <input id="password" name="password" type="password" class="form-input" required />
+
+          <div class="form-meta">
+            <a href="#" class="forgot">Forgot password?</a>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Login</button>
+
+          <p class="muted">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+ 
+  <script>
+    // Example: prevent actual submit and show a message (replace with real auth)
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // simple validation
+      const email = this.email.value.trim();
+      const pass = this.password.value.trim();
+      if (!email || !pass) {
+        alert('Please enter email and password.');
+        return;
+      }
+      // In a real application send credentials to server here.
+      alert('Login clicked (demo). Replace with real authentication flow.');
+      // optionally redirect to dashboard:
+      // window.location.href = 'dashboard.html';
+    });
+  </script>
+    
+</body>
+</html>

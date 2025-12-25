@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Builders Website</title>
+    <style>
+            :root{
+  --nav-bg: #0f4a60;        
+  --accent: #2237b0;        
+  --accent-2: #1f3f60;
+  --muted: #8d8d8d;
+  --radius: 14px;
+  --container-w: 1120px;
+  --gutter: 24px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:#111;
+  line-height:1.4;
+  background:#fff;
+}
+
+/* container */
+.container{
+  max-width:var(--container-w);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* header / nav */
+.site-header{
+  background:var(--nav-bg);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+}
+.logo-img{height:48px}
+/* nav */
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  color: #fff;
+}
+.main-nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  padding:6px 8px;
+}
+.main-nav .nav-link:hover{color:#fff}
+.nav-cta{
+  color:#fff;
+  background:transparent;
+  padding:10px 14px;
+  border-radius:8px;
+  border:2px solid transparent;
+  text-decoration:none;
+  font-weight:700;
+}
+.nav-cta--alt{
+  margin-left:6px;
+  background:transparent;
+  border:2px solid rgba(255,255,255,0.18);
+  padding:8px 14px;
+  border-radius:10px;
+}
+.nav-cta:hover, .nav-cta--alt:hover{
+  opacity:0.95;
+}
+:root{
+  --max-width:1180px;
+  --page-pad:26px;
+  --blue: #1f3fb8;      /* button */
+  --blue-dark: #152a8b; /* hero overlay */
+  --muted:#6b6f73;
+  --card-shadow: 0 8px 28px rgba(15,20,30,0.06);
+  --radius:12px;
+  --title-font: "Abril Fatface", serif;
+  --ui-font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ui-font);
+  color:#111;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* HERO */
+.contact-hero{
+  position:relative;
+  min-height:540px;
+  display:flex;
+  align-items:center;
+  padding:36px var(--page-pad);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image:url(connecting.png);
+  background-size:cover;
+  background-position:center;
+  filter: contrast(0.95) saturate(0.95);
+  z-index:0;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: rgba(11,95,170,0.85);
+  mix-blend-mode: multiply;
+  z-index:1;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:20px;
+}
+.hero-title{
+  margin:0;
+  color:#fff;
+  font-family:var(--title-font);
+  font-size:84px;
+  line-height:0.95;
+  letter-spacing:2px;
+}
+.hero-sub{
+  margin:0 0 0 auto;
+  color:#fff;
+  font-size:28px;
+  font-weight:700;
+  margin-right:40px;
+}
+
+/* CONTACT LAYOUT */
+.contact-section{
+  padding:40px var(--page-pad) 80px;
+}
+.container{ max-width:var(--max-width); margin:0 auto; }
+
+/* 2-column grid: left form (2fr) , right sidebar (1fr) */
+.contact-grid{
+  display:grid;
+  grid-template-columns: 2fr 1fr;
+  gap:28px;
+  align-items:start;
+}
+
+/* FORM CARD */
+.contact-form-card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:34px;
+  box-shadow: var(--card-shadow);
+}
+.contact-form-card h2{
+  margin:0 0 18px;
+  font-size:28px;
+  font-weight:700;
+  text-align:left;
+}
+
+/* Form layout */
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.contact-form label{
+  font-weight:700;
+  margin-top:6px;
+  font-size:16px;
+  color:#111;
+}
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form input[type="email"],
+.contact-form textarea{
+  width:100%;
+  background:#fff;
+  border:1.6px solid #e4e4e4;
+  padding:18px 16px;
+  border-radius:10px;
+  font-size:16px;
+  outline:none;
+  transition: box-shadow .15s ease, border-color .12s ease;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color: var(--blue);
+  box-shadow: 0 6px 20px rgba(31,63,184,0.10);
+}
+
+/* message textarea */
+.contact-form textarea{ resize:vertical; min-height:180px; }
+
+/* submit */
+.form-actions{
+  display:flex;
+  justify-content:center;
+  margin-top:18px;
+}
+.btn-submit{
+  background: linear-gradient(180deg,var(--blue),var(--blue-dark));
+  color:#fff;
+  border:0;
+  padding:14px 40px;
+  border-radius:14px;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 10px 28px rgba(31,63,184,0.14);
+}
+.btn-submit:focus{ outline:3px solid rgba(31,63,184,0.18); outline-offset:4px; }
+
+/* SIDEBAR CARDS */
+.contact-sidebar{ display:flex; flex-direction:column; gap:20px; }
+
+.info-card{
+  background:#fff;
+  padding:22px;
+  border-radius:14px;
+  box-shadow: var(--card-shadow);
+}
+.info-card h3{
+  margin:0 0 12px;
+  font-size:22px;
+  font-weight:700;
+}
+
+/* contact list inside card */
+.contact-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+.contact-item{ display:flex; gap:16px; align-items:flex-start; }
+.contact-item .icon{ font-size:20px; width:28px; line-height:1; }
+.contact-item dd{ margin:0; color:#222; }
+.contact-item dd strong{ display:block; margin-bottom:6px; font-weight:700; }
+
+/* social card specifics */
+.social-row{ display:flex; gap:14px; align-items:center; margin-top:6px; }
+.social-link{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:8px; background:#fff; box-shadow:0 6px 18px rgba(10,20,30,0.06); text-decoration:none; transition: transform .12s ease; }
+.social-link:hover{ transform:translateY(-4px); }
+
+/* small touches */
+a{ color:var(--blue-dark); text-decoration:none; }
+a:focus{ outline:3px solid rgba(31,63,184,0.14); outline-offset:4px; }
+
+/* RESPONSIVE */
+@media (max-width:980px){
+  .hero-title{font-size:56px}
+  .hero-sub{font-size:20px; margin-right:18px}
+  .contact-grid{ grid-template-columns: 1fr; }
+  .contact-form-card{ order:1; }
+  .contact-sidebar{ order:2; }
+  .contact-section{ padding:28px 18px 60px; }
+}
+
+@media (max-width:520px){
+  .hero-title{font-size:36px; letter-spacing:0.5px}
+  .hero-sub{font-size:16px}
+  .contact-form-card{ padding:22px; }
+  .info-card{ padding:18px; }
+  .btn-submit{ padding:12px 26px; font-size:16px; }
+  .contact-form input, .contact-form textarea{ padding:14px; }
+}
+/* Footer */
+.site-footer{
+  background-color: #0b4f72;
+  color:#fff;
+  padding: 50px;
+  margin-top:36px;
+  height: 300px;
+}
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 280px 1fr 1fr 320px;
+  gap:28px;
+  align-items:start;
+}
+
+/* Brand column */
+.brand{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-title{
+  font-size:38px;
+  font-weight:700;
+}
+
+/* Footer column headings and lists */
+.footer-col h4{
+  margin:6px 0 14px;
+  font-size:28px;
+  font-weight:700;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.footer-col li{
+  margin:12px 0;
+  font-weight:400;
+}
+.footer-col a{
+  color: #e8f6f9;
+  text-decoration:none;
+}
+.footer-col a:hover{
+  text-decoration:underline;
+}
+
+/* contact column specifics */
+.contact .contact-line{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.contact .icon{
+  font-size:28px;
+  line-height:1;
+}
+
+/* responsive rules */
+@media (max-width:1100px){
+  .footer-inner{
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows:auto;
+  }
+  .testimonial-card{
+    flex-direction:column;
+  }
+  .video-wrap{
+    padding:18px;
+  }
+  .testimonial-info{
+    width:100%;
+    padding:28px;
+  }
+}
+
+@media (max-width:660px){
+  .section-title{font-size:32px}
+  .client-name{font-size:24px}
+  .brand-title{font-size:22px}
+  .footer-inner{grid-template-columns:1fr; gap:24px}
+  .video-frame{border-width:12px}
+  .testimonial-card{padding:16px}
+}
+</style>
+</head>
+<body>
+       <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"> 
+        <!-- replace with your logo image if you have one -->
+        <img src="logo.png" alt="logo" class="logo-img" />
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="career.html">Career</a>
+        <a href="about.html"class="active">About us</a>
+        <a href="contact.html">Contact us</a>
+        <a href="login.html" class="nav-cta">Login</a>
+        <a href="signup.html" class="nav-cta nav-cta--alt">Signup</a>
+      </nav>
+    </div>
+  </header>
+     <!-- HERO -->
+  <header class="contact-hero" role="banner" aria-label="Contact hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title"></h1>
+      <p class="hero-sub"></p>
+    </div>
+  </header>
+
+  <!-- CONTACT SECTION -->
+  <main class="contact-section" id="contact">
+    <div class="container">
+
+      <div class="contact-grid">
+        <!-- LEFT: FORM -->
+        <section class="contact-form-card" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Your Perfect Dreams Start with a Conversation!</h2>
+
+          <form class="contact-form" action="#" method="post" novalidate>
+            <label for="name">Full Name*</label>
+            <input id="name" name="name" type="text" required placeholder="Enter your full name">
+
+            <label for="phone">Phone Number*</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="+91 123 456 7890">
+
+            <label for="email">Email Address*</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+            <label for="message">Enter Your message</label>
+            <textarea id="message" name="message" rows="8" placeholder="Tell us about your project or enquiry"></textarea>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit">Submit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT: CONTACT INFO / SOCIALS -->
+        <aside class="contact-sidebar" aria-label="Contact information">
+          <div class="info-card">
+            <h3>Contact Information</h3>
+
+            <dl class="contact-list">
+              <div class="contact-item">
+                <dt class="icon">📍</dt>
+                <dd>
+                  <strong>Address</strong>
+                  <div>Magizh Builders, Ground Floor No.5 Bishop Wallers Avenue, Mylapore, Chennai - 600004, Tamilnadu</div>
+                </dd>
+              </div>
+
+              <div class="contact-item">
+                <dt class="icon">📞</dt>
+                <dd>
+                  <strong>Phone</strong>
+                  <div><a href="tel:+91123456789">+91 123 456 789</a></div>
+                </dd>
+              </div>
+
+              <div class="contact-item">
+                <dt class="icon">✉️</dt>
+                <dd>
+                  <strong>Email</strong>
+                  <div><a href="mailto:magizhbuilders@gmail.com">magizhbuilders@gmail.com</a></div>
+                </dd>
+              </div>
+
+              <div class="contact-item">
+                <dt class="icon">🕘</dt>
+                <dd>
+                  <strong>Business Hours</strong>
+                  <div>Mon - Sat<br>10:00 AM - 7:00 PM</div>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="info-card social-card" aria-label="Connect with us">
+            <h3>Connect with us</h3>
+
+            <p class="social-row" aria-hidden="false">
+              <!-- Inline SVG icons, simple colored variants -->
+              <a class="social-link" href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#0077B5" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5C0 2.12 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8.9h5V24H0zM8.2 8.9H13v2.06h.07c.67-1.26 2.3-2.59 4.73-2.59 5.06 0 6 3.33 6 7.66V24h-5v-7.25c0-1.73-.03-3.96-2.42-3.96-2.42 0-2.79 1.88-2.79 3.83V24h-5V8.9z"/></svg>
+              </a>
+
+              <a class="social-link" href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#E1306C" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm6.5-.75a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zM12 9.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/></svg>
+              </a>
+
+              <a class="social-link" href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#1877F2" aria-hidden="true"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3V12h2.3V9.7c0-2.3 1.35-3.6 3.42-3.6.99 0 2.03.18 2.03.18v2.24h-1.15c-1.14 0-1.5.71-1.5 1.44V12h2.56l-.41 2.9h-2.15v7A10 10 0 0022 12z"/></svg>
+              </a>
+
+              <a class="social-link" href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#FF0000" aria-hidden="true"><path d="M23.5 6.2s-.2-1.7-.8-2.4c-.7-.9-1.5-.9-1.9-1C17.9 2 12 2 12 2s-5.9 0-8.8.8c-.5.1-1.2.1-1.9 1-.6.7-.8 2.4-.8 2.4S0 8 0 9.9v2.2C0 14 0.1 15.7.1 15.7s.2 1.7.8 2.4c.7.9 1.7.9 2.1 1 1.5.3 6.4.8 8.9.8s6.9-.5 8.9-.8c.5-.1 1.4-.1 2.1-1 .6-.7.8-2.4.8-2.4s.1-1.7.1-3.6V9.9c0-1.9-.1-3.7-.1-3.7zM9.8 15.1V8.8l6.1 3.15-6.1 3.15z"/></svg>
+              </a>
+            </p>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <div class="logo">
+        <img src="logo.png" alt="logo" class="logo-img" />
+        </div>
+        <div class="brand-title">Magizh Builders</div>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pricing</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence agreement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col contact">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-line">
+            <span class="icon">📍</span>
+            <span>39, Kodambakkam Road, Ethiraj Nagar, West mambalam,<br/>Chennai - 600033, Tamilnadu, India.</span>
+          </li>
+          <li class="contact-line">
+            <span class="icon">📞</span>
+            <a href="tel:+91123456789">+91 123 456 789</a>
+          </li>
+          <li class="contact-line">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@magizhbuilders.com">Info@magizhbuilders.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

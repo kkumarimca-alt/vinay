@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Builders Website</title>
+    <style>
+        :root{
+  --nav-bg: #0f4a60;        
+  --accent: #2237b0;        
+  --accent-2: #1f3f60;
+  --muted: #8d8d8d;
+  --radius: 14px;
+  --container-w: 1120px;
+  --gutter: 24px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:#111;
+  line-height:1.4;
+  background:#fff;
+}
+
+/* container */
+.container{
+  max-width:var(--container-w);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* header / nav */
+.site-header{
+  background:var(--nav-bg);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+}
+.logo-img{height:48px}
+
+/* nav */
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.main-nav .nav-link{
+  color:#cfe8ef;
+  text-decoration:none;
+  font-weight:600;
+  padding:6px 8px;
+}
+.main-nav .nav-link:hover{color:#fff}
+.nav-cta{
+  color:#fff;
+  background:transparent;
+  padding:10px 14px;
+  border-radius:8px;
+  border:2px solid transparent;
+  text-decoration:none;
+  font-weight:700;
+}
+.nav-cta--alt{
+  margin-left:6px;
+  background:transparent;
+  border:2px solid rgba(255,255,255,0.18);
+  padding:8px 14px;
+  border-radius:10px;
+}
+.nav-cta:hover, .nav-cta--alt:hover{
+  opacity:0.95;
+}
+
+
+
+/* responsiveness */
+@media (max-width: 900px){
+  .hero{flex-direction:column-reverse; padding-bottom:40px}
+  .hero-image img{width:100%;height:auto}
+  .auth-wrapper{flex-direction:column}
+  .auth-image{flex-basis:auto; width:100%}
+  .auth-form{padding:18px 8px}
+  .auth-title{text-align:center}
+  .main-nav{gap:10px; font-size:14px}
+}
+
+/* small screens */
+@media (max-width: 520px){
+  .header-inner{padding:12px}
+  .logo-img{height:36px}
+  .auth-title{font-size:36px}
+  .form-input{padding:16px}
+  .btn-primary{width:100%}
+}
+:root{
+  --blue-1: #136aa3;
+  --blue-2: #bfe6f7;
+  --accent: #c62828; /* red for arcs */
+  --green: #0b5a43;
+  --dark: #0f2540;
+  --muted: #6d6d6d;
+  --container: 1180px;
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:#111;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container */
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* header */
+.site-header{
+  background:linear-gradient(90deg,#0b4f72,#0a4a69);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 0;
+}
+.logo img{height:48px}
+.main-nav a{
+  color:rgba(255,255,255,0.95);
+  text-decoration:none;
+  margin-left:22px;
+  font-weight:600;
+}
+.cta{
+  background:#111;
+  color:#fff !important;
+  padding:8px 14px;
+  border-radius:8px;
+  margin-left:18px;
+  display:inline-block;
+}
+.img{
+    width:100%;
+    margin-right: 0;
+    margin-left: 70px;
+    margin-top: 50px;
+}
+
+
+/* STATS with arcs */
+.stats{
+  padding:50px 0 30px;
+  margin-top: 50px;
+}
+.stats-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+}
+
+/* each stat wrapper */
+.stat{
+  flex:1;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  padding-top:40px;
+}
+
+/* the white circle card */
+.stat-circle{
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:5;
+  text-align:center;
+  padding:24px;
+  font-weight:700;
+}
+
+/* text inside circle */
+.stat-text{font-size:20px; line-height:1.1; color:#111}
+
+/* red arcs - created as pseudo elements on .stat */
+/* base arc */
+.stat::before{
+  content:"";
+  position:absolute;
+  z-index:3;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  border:18px solid var(--accent);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  top:-90px;
+  left: calc(50% - 180px); /* center the big arc behind the circle */
+  box-shadow:0 6px 0 rgba(0,0,0,0.05);
+}
+
+/* remove / shift arc pieces so they appear like three semi-arcs */
+/* first item: left arc (show left half) */
+.stat:nth-child(1)::before{
+  transform:translateX(-60px) scale(1);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  left: calc(50% - 210px);
+  width:320px;
+  height:320px;
+  top:-70px;
+}
+
+/* middle item: big bottom arc */
+.stat:nth-child(2)::before{
+  transform:translateY(20px) scale(1.08);
+  width:460px;
+  height:460px;
+  left: calc(50% - 230px);
+  top:-10px;
+  border-right-color: transparent;
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  /* keep top arc visible */
+}
+
+/* right item: right arc */
+.stat:nth-child(3)::before{
+  transform:translateX(60px);
+  left: calc(50% - 150px);
+  width:320px;
+  height:320px;
+  top:-70px;
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+}
+
+
+/* PROMOTERS section */
+.promoters{
+  padding:48px 0;
+  text-align:center;
+  margin-top: 160px;
+}
+.section-title{
+  font-size:36px;
+  margin:8px 0 22px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.promoters-text{
+  max-width:900px;
+  margin:0 auto 28px;
+  color:#222;
+  line-height:1.8;
+  font-size:18px;
+}
+
+/* buttons */
+.btn-primary{
+  background: #0b5f78;
+  color:#fff;
+  padding:18px 34px;
+  border-radius:12px;
+  font-weight:700;
+  text-decoration:none;
+  display:inline-block;
+  box-shadow: 0 8px 20px rgba(11,95,120,0.18);
+}
+
+/* PROJECT CARD */
+.projects {
+  padding:30px 0 80px;
+  margin-top: 40px;
+  
+}
+.section-title center h2{
+  margin-left: 150px;
+    text-align: center;
+}
+.project-card{
+  display:flex;
+  gap:0;
+  align-items:stretch;
+  margin-top:24px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.06);
+}
+.project-image{flex:0 0 48%}
+.project-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.project-info{
+  flex:1;
+  background:#0b5a43;
+  color:#fff;
+  padding:64px 64px;
+}
+.project-info h3{
+  font-size:36px;
+  margin:0 0 6px;
+}
+.project-info .accent{
+  color:#ffd600;
+  font-size:26px;
+  margin-bottom:20px;
+}
+.project-features{
+  list-style:disc;
+  padding-left:28px;
+  margin-top:18px;
+  font-weight:700;
+  font-size:18px;
+}
+/* RESPONSIVE */
+@media (max-width: 1000px){
+  .hero-inner{flex-direction:column-reverse; padding:30px 0}
+  .hero-left{order:2}
+  .hero-right{order:1; text-align:center}
+  .stats-row{flex-direction:column; gap:36px; align-items:center}
+  .stat{padding-top:20px}
+  .stat::before{display:none} /* hide arcs on small screens for clarity */
+  .project-card{flex-direction:column}
+  .project-image{flex-basis:auto}
+  .project-info{padding:36px}
+}
+
+@media (max-width:520px){
+  .brand-title{font-size:28px}
+  .hero-sub{font-size:18px}
+  .stat-circle{width:200px;height:200px}
+  .project-info h3{font-size:24px}
+  .project-features{font-size:16px}
+}
+
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#12202b;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Section title */
+.section-title{
+  font-family: "Abril Fatface", "Georgia", serif;
+  font-size:44px;
+  text-align:center;
+  margin:36px 0 24px;
+}
+
+/* Testimonials card layout */
+.testimonials{
+  padding: 0 var(--page-pad) 48px;
+  background: #fff;
+}
+
+.testimonial-card{
+  max-width:var(--max-width);
+  margin: 0 auto;
+  display:flex;
+  gap:28px;
+  align-items:stretch;
+  padding:26px;
+  /* simulating wide black frame behind card like the screenshot */
+  background:linear-gradient(90deg, rgba(0,0,0,1) 0 100%);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+/* Left: video area */
+.video-wrap{
+  flex:1 1 65%;
+  padding:30px; /* inner white padding around the embedded thumbnail */
+  background: #0b0b0b; /* outer black frame color */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+}
+
+/* white inner area for the thumbnail itself */
+.video-frame{
+  width:100%;
+  max-width:880px;
+  aspect-ratio:16/9;
+  background:#eee;
+  border: 20px solid #101010; /* simulate thick black bezel around thumbnail */
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow: 0 0 0 8px rgba(255,255,255,0.03) inset;
+}
+
+/* iframe styling to cover the frame */
+.video-frame iframe{
+  width:100%;
+  height:100%;
+  display:block;
+  border:0;
+}
+
+/* Right: testimonial text in black area with white text */
+.testimonial-info{
+  flex:0 0 35%;
+  background-color: #111;
+  color:#ffffff;
+  padding:44px 40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:left;
+  min-width:240px;
+  font-size: 38px;
+}
+
+/* Client name large & bold */
+.client-name{
+  font-size:34px;
+  margin:0 0 12px;
+  font-weight:700;
+  letter-spacing:0.6px;
+}
+
+/* Company and location smaller */
+.client-company{
+  font-size:20px;
+  margin:0 0 8px;
+  font-weight:600;
+}
+.client-location{
+  margin:0;
+  color:rgba(255,255,255,0.9);
+  font-weight:500;
+}
+
+/* Footer */
+.site-footer{
+  background-color: #0b4f72;
+  color:#fff;
+  padding: 50px;
+  margin-top:36px;
+  height: 300px;
+}
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 280px 1fr 1fr 320px;
+  gap:28px;
+  align-items:start;
+}
+
+/* Brand column */
+.brand{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-title{
+  font-size:38px;
+  font-weight:700;
+}
+
+/* Footer column headings and lists */
+.footer-col h4{
+  margin:6px 0 14px;
+  font-size:28px;
+  font-weight:700;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.footer-col li{
+  margin:12px 0;
+  font-weight:400;
+}
+.footer-col a{
+  color: #e8f6f9;
+  text-decoration:none;
+}
+.footer-col a:hover{
+  text-decoration:underline;
+}
+
+/* contact column specifics */
+.contact .contact-line{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.contact .icon{
+  font-size:28px;
+  line-height:1;
+}
+
+/* responsive rules */
+@media (max-width:1100px){
+  .footer-inner{
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows:auto;
+  }
+  .testimonial-card{
+    flex-direction:column;
+  }
+  .video-wrap{
+    padding:18px;
+  }
+  .testimonial-info{
+    width:100%;
+    padding:28px;
+  }
+}
+
+@media (max-width:660px){
+  .section-title{font-size:32px}
+  .client-name{font-size:24px}
+  .brand-title{font-size:22px}
+  .footer-inner{grid-template-columns:1fr; gap:24px}
+  .video-frame{border-width:12px}
+  .testimonial-card{padding:16px}
+}
+        
+
+</style>
+</head>
+
+<body>
+    <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"> 
+        <!-- replace with your logo image if you have one -->
+        <img src="logo.png" alt="logo" class="logo-img" />
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="career.html">Career</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact us</a>
+        <a href="login.html" class="nav-cta">Login</a>
+        <a href="signup.html" class="nav-cta nav-cta--alt">Signup</a>
+      </nav>
+    </div>
+  </header>
+    <!-- HERO -->
+  <section id="home" class="hero">
+    <div class=img>
+   <img src="Copy of Frame 13.png"alt="Building">
+   </div>
+  </section>
+  <!-- STATS WITH ARCS -->
+  <section class="stats container" aria-label="Company stats">
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-circle">
+          <div class="stat-text">
+            <strong>300</strong><br/>Completed<br/>Projects
+          </div>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-circle">
+          <div class="stat-text">
+            <strong>10+</strong><br/>upcoming<br/>Projects
+          </div>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-circle">
+          <div class="stat-text">
+            <strong>03+</strong><br/>Cities in<br/>Tamilnadu
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Builders Promoters -->
+  <section class="promoters">
+    <div class="container">
+      <h2 class="section-title">BUILDERS PROMOTERS</h2>
+
+      <p class="promoters-text">
+        Welcome to <strong>MAGIZH Builders</strong>, a premium builders in Chennai for luxury apartments, homes and other buildings.
+        We are known for our professional approach to construction and services. We pride ourselves on delivering
+        quality homes at great value. Browse our completed projects to understand our superior service and quality.
+      </p>
+
+      <div class="center">
+        <a class="btn-primary" href="#projects">Read More</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ONGOING PROJECTS -->
+  <section id="projects" class="projects container">
+    <h2 class="section-title center">ONGOING PROJECTS</h2>
+
+    <div class="project-card">
+      <div class="project-image">
+        <!-- images/project1.jpg -->
+        <img src="ongoing project.png" alt="Project Sai Hardik" />
+      </div>
+
+      <div class="project-info">
+        <h3>SAI Hardik</h3>
+        <h4 class="accent">East Tambaram</h4>
+
+        <ul class="project-features">
+          <li>19 Apartment</li>
+          <li>99 L* Onwards</li>
+          <li>1195-1467 SQ.FT</li>
+          <li>S+5 Floors</li>
+          <li>2 &amp; 3 BHK</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- You can duplicate the .project-card block for more projects -->
+  </section>
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2 class="section-title">Testimonials</h2>
+
+    <!-- Card with media on left and text details on right -->
+    <div class="testimonial-card">
+      <div class="video-wrap">
+        <!-- Simulated video thumbnail / iframe placeholder -->
+        <div class="video-frame" aria-hidden="true">
+          <!-- Replace the src with a real youtube embed if needed -->
+          <iframe
+            title="Happy customers | Magizh Builders"
+            src="Frame 57.png"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <div class="testimonial-info">
+        <h3 class="client-name">Mr.K.Balakrishnan</h3>
+        <p class="client-company">Magizh Builders of Champions</p>
+        <p class="client-location">Sholinganallur, Chennai</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <div class="logo">
+        <img src="logo.png" alt="logo" class="logo-img" />
+        </div>
+        <div class="brand-title">Magizh Builders</div>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pricing</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence agreement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col contact">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-line">
+            <span class="icon">📍</span>
+            <span>39, Kodambakkam Road, Ethiraj Nagar, West mambalam,<br/>Chennai - 600033, Tamilnadu, India.</span>
+          </li>
+          <li class="contact-line">
+            <span class="icon">📞</span>
+            <a href="tel:+91123456789">+91 123 456 789</a>
+          </li>
+          <li class="contact-line">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@magizhbuilders.com">Info@magizhbuilders.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

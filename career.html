@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Builders Website</title>
+<style>
+     :root{
+  --nav-bg: #0f4a60;        
+  --accent: #2237b0;        
+  --accent-2: #1f3f60;
+  --muted: #8d8d8d;
+  --radius: 14px;
+  --container-w: 1120px;
+  --gutter: 24px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:#111;
+  line-height:1.4;
+  background:#fff;
+}
+
+/* container */
+.container{
+  max-width:var(--container-w);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* header / nav */
+.site-header{
+  background:var(--nav-bg);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+}
+.logo-img{height:48px}
+/* nav */
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  color: #fff;
+}
+.main-nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  padding:6px 8px;
+}
+.main-nav .nav-link:hover{color:#fff}
+.nav-cta{
+  color:#fff;
+  background:transparent;
+  padding:10px 14px;
+  border-radius:8px;
+  border:2px solid transparent;
+  text-decoration:none;
+  font-weight:700;
+}
+.nav-cta--alt{
+  margin-left:6px;
+  background:transparent;
+  border:2px solid rgba(255,255,255,0.18);
+  padding:8px 14px;
+  border-radius:10px;
+}
+.nav-cta:hover, .nav-cta--alt:hover{
+  opacity:0.95;
+}
+:root{
+  --blue-700: #0e74d1;
+  --blue-800: #0b4fb5;
+  --deep-blue: #16348f;
+  --card-shadow: 0 6px 18px rgba(13,22,34,0.06);
+  --max-width:1200px;
+  --wrap-pad:28px;
+  --title-font: "Abril Fatface", serif;
+  --ui-font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ui-font);
+  color:black;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:360px;
+  display:flex;
+  align-items:center;
+  padding:48px var(--wrap-pad);
+  overflow:hidden;
+}
+
+/* background image and overlay */
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image: url("https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=b8d0d8f2a4b44a9c6b9a9d5b5c3c7b49");
+  background-size:cover;
+  background-position:center;
+  filter: contrast(0.9);
+  z-index:0;
+  margin-top: 50px;
+  height: 900px;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+ mix-blend-mode: multiply;
+  z-index:1;
+}
+
+/* hero content */
+.hero-inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  color:#fff;
+}
+.kicker{
+  display:inline-block;
+  font-weight:700;
+  color:#ffec3d; /* yellow kicker like screenshot */
+  margin-bottom:8px;
+  font-size:20px;
+}
+.hero-title{
+  font-family:var(--title-font);
+  font-size:120px;
+  letter-spacing:14px;
+  margin:6px 0 8px;
+  line-height:0.95;
+}
+.hero-sub{
+  font-weight:700;
+  font-size:28px;
+  margin:8px 0 0;
+  text-align:right;
+}
+
+/* Intro section */
+.intro{
+  padding:72px var(--wrap-pad) 40px;
+  background:#fff;
+}
+.wrap{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 var(--wrap-pad);
+  text-align:center;
+}
+.intro-title{
+  font-size:48px;
+  margin:0 0 10px;
+  font-weight:400;
+  line-height:1.05;
+}
+.intro-title strong{font-weight:700}
+.intro-copy{
+  max-width:820px;
+  margin:0 auto 36px;
+  color:#444;
+  font-size:18px;
+}
+
+/* HR contact */
+.hr-contact{
+  margin-top:18px;
+}
+.hr-contact h3{
+  margin:18px 0 6px;
+  font-size:48px;
+  font-weight:400;
+}
+.hr-name{
+  margin:0;
+  font-size:40px;
+  font-weight:400;
+}
+
+/* JOBS GRID */
+.jobs{
+  padding:40px var(--wrap-pad) 120px;
+  background:#fff;
+}
+.jobs-grid{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:48px;
+  max-width:var(--max-width);
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:var(--wrap-pad);
+  padding-right:var(--wrap-pad);
+}
+
+/* job card */
+.job-card{
+  background:#fff;
+  border-radius:12px;
+  padding:48px 36px;
+  box-shadow: var(--card-shadow);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  min-height:360px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.job-card:hover{
+  transform:translateY(-6px);
+  box-shadow: 0 18px 36px rgba(13,22,34,0.12);
+}
+
+/* icon circle */
+.job-icon{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background:#000;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+  flex-shrink:0;
+}
+.job-icon svg{ width:48px; height:48px; }
+
+/* title & location */
+.job-title{
+  margin:8px 0 6px;
+  font-size:20px;
+  font-weight:700;
+}
+.job-loc{
+  margin:0 0 22px;
+  font-size:18px;
+  font-weight:600;
+  color:#111;
+}
+
+/* Apply button */
+.btn-apply{
+  display:inline-block;
+  text-decoration:none;
+  background: linear-gradient(180deg,var(--blue-700),var(--blue-800));
+  color:#fff;
+  padding:14px 36px;
+  border-radius:14px;
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:0.3px;
+  box-shadow: 0 8px 18px rgba(11,75,164,0.18);
+  margin-top:auto;
+}
+
+/* Responsive */
+@media (max-width:1100px){
+  .hero-title{font-size:84px; letter-spacing:8px}
+  .hero-sub{font-size:22px; text-align:center}
+  .intro-title{font-size:40px}
+  .hr-contact h3{font-size:36px}
+  .hr-name{font-size:30px}
+  .jobs-grid{grid-template-columns: 1fr; gap:28px}
+}
+
+@media (max-width:600px){
+  .hero{min-height:240px; padding:28px 18px}
+  .hero-title{font-size:44px; letter-spacing:8px}
+  .kicker{font-size:16px}
+  .hero-sub{font-size:16px}
+  .intro-copy{font-size:16px}
+  .job-card{padding:28px 20px}
+  .btn-apply{width:70%; padding:12px 18px; font-size:18px}
+  .job-icon{width:76px;height:76px}
+}
+  :root{
+  --max-width:1200px;
+  --page-pad:22px;
+  --heading-font: "Abril Fatface", serif;
+  --ui-font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --lead-color:#222;
+  --accent:#0b2b45;
+  --bg:#fff;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ui-font);
+  background:var(--bg);
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Container */
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:40px var(--page-pad);
+}
+
+/* Main media grid: left mosaic + right copy */
+.media-grid{
+  display:grid;
+  grid-template-columns: 1fr 420px; /* mosaic | copy */
+  gap:36px;
+  align-items:center;
+}
+
+/* Mosaic layout: 2x2 grid with asymmetric sizes to match the screenshot */
+.mosaic{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 210px 360px;
+  gap:18px;
+}
+
+/* place items into a pleasing mosaic */
+.m1{ grid-column: 1 / 2; grid-row: 1 / 2; } /* top-left */
+.m2{ grid-column: 2 / 3; grid-row: 1 / 2; } /* top-right (smaller) */
+.m3{ grid-column: 1 / 2; grid-row: 2 / 3; } /* bottom-left (tall) */
+.m4{ grid-column: 2 / 3; grid-row: 2 / 3; } /* bottom-right (tall) */
+
+.mosaic figure{
+  margin:0;
+  overflow:hidden;
+  border-radius:12px;
+  background:#f3f3f3;
+  display:block;
+  box-shadow: 0 6px 18px rgba(8,20,30,0.06);
+}
+
+/* images: cover, maintain aspect */
+.mosaic img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  vertical-align:middle;
+  transition: transform .5s ease;
+}
+.mosaic img:hover{ transform: scale(1.03); }
+
+/* Right column: copy */
+.media-copy{
+  padding:12px 6px;
+}
+.media-copy h2{
+  font-family:var(--heading-font);
+  font-size:40px;
+  line-height:1.05;
+  margin:0 0 16px;
+  color:#0f1720;
+}
+.media-copy .lead{
+  margin:0;
+  font-size:18px;
+  color:var(--lead-color);
+  max-width:360px;
+}
+
+/* responsive adjustments */
+@media (max-width:1100px){
+  .media-grid{ grid-template-columns: 1fr 360px; gap:24px; }
+  .mosaic{ grid-template-rows: 170px 300px; gap:14px; }
+  .media-copy h2{ font-size:36px; }
+}
+
+@media (max-width:820px){
+  /* stack on small screens */
+  .media-grid{
+    grid-template-columns: 1fr;
+    gap:28px;
+  }
+  .mosaic{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 180px;
+  }
+  .m1{ grid-column: 1 / 2; grid-row: 1 / 2; }
+  .m2{ grid-column: 2 / 3; grid-row: 1 / 2; }
+  .m3{ grid-column: 1 / 2; grid-row: 2 / 3; }
+  .m4{ grid-column: 2 / 3; grid-row: 2 / 3; }
+
+  .media-copy{ text-align:left; }
+  .media-copy h2{ font-size:30px; }
+  .media-copy .lead{ font-size:16px; max-width:100%; }
+}
+
+/* very small screens: single column images */
+@media (max-width:520px){
+  .mosaic{
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 220px);
+  }
+  .m1,.m2,.m3,.m4{ grid-column: auto; grid-row: auto; }
+  .media-copy h2{ font-size:26px; }
+  .media-copy .lead{ font-size:15px; }
+}
+/* Footer */
+.site-footer{
+  background-color: #0b4f72;
+  color:#fff;
+  padding: 50px;
+  margin-top:36px;
+  height: 300px;
+}
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 280px 1fr 1fr 320px;
+  gap:28px;
+  align-items:start;
+}
+
+/* Brand column */
+.brand{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-title{
+  font-size:38px;
+  font-weight:700;
+}
+
+/* Footer column headings and lists */
+.footer-col h4{
+  margin:6px 0 14px;
+  font-size:28px;
+  font-weight:700;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.footer-col li{
+  margin:12px 0;
+  font-weight:400;
+}
+.footer-col a{
+  color: #e8f6f9;
+  text-decoration:none;
+}
+.footer-col a:hover{
+  text-decoration:underline;
+}
+
+/* contact column specifics */
+.contact .contact-line{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.contact .icon{
+  font-size:28px;
+  line-height:1;
+}
+
+/* responsive rules */
+@media (max-width:1100px){
+  .footer-inner{
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows:auto;
+  }
+  .testimonial-card{
+    flex-direction:column;
+  }
+  .video-wrap{
+    padding:18px;
+  }
+  .testimonial-info{
+    width:100%;
+    padding:28px;
+  }
+}
+
+@media (max-width:660px){
+  .section-title{font-size:32px}
+  .client-name{font-size:24px}
+  .brand-title{font-size:22px}
+  .footer-inner{grid-template-columns:1fr; gap:24px}
+  .video-frame{border-width:12px}
+  .testimonial-card{padding:16px}
+}
+
+</style>
+</head>
+<body>
+      <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"> 
+        <!-- replace with your logo image if you have one -->
+        <img src="logo.png" alt="logo" class="logo-img" />
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="career.html" class="active">Career</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact us</a>
+        <a href="login.html" class="nav-cta">Login</a>
+        <a href="signup.html" class="nav-cta nav-cta--alt">Signup</a>
+      </nav>
+    </div>
+  </header>
+   <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg" role="img" aria-label="Sky background"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+      <span class="kicker">Sucees Path</span>
+      <h1 class="hero-title">Build You Career</h1>
+      <p class="hero-sub">Your Future begins Here!</p>
+    </div>
+  </header>
+
+  <!-- Intro / heading -->
+  <section class="intro">
+    <div class="wrap">
+      <h2 class="intro-title">Create Your Destiny with <strong>Magizh Builders</strong></h2>
+      <p class="intro-copy">Join us to craft exceptional homes and create a lasting impression. Explore current openings and grow with us today.</p>
+
+      <div class="hr-contact">
+        <h3>HR</h3>
+        <p class="hr-name">Vasanth Kumar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jobs grid -->
+  <main class="jobs">
+    <div class="wrap">
+      <ul class="jobs-grid" aria-label="Open positions">
+        <!-- Job card -->
+        <li class="job-card">
+          <div class="job-icon" aria-hidden="true">
+            <!-- simple person icon -->
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>
+            </svg>
+          </div>
+
+          <h4 class="job-title">Admin</h4>
+          <p class="job-loc">Chennai</p>
+
+          <a class="btn-apply" href="#">Apply Now</a>
+        </li>
+
+        <li class="job-card">
+          <div class="job-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>
+            </svg>
+          </div>
+
+          <h4 class="job-title">Digital & Marketing</h4>
+          <p class="job-loc">Chennai</p>
+
+          <a class="btn-apply" href="#">Apply Now</a>
+        </li>
+
+        <li class="job-card">
+          <div class="job-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>
+            </svg>
+          </div>
+
+          <h4 class="job-title">Civil Engineer</h4>
+          <p class="job-loc">Chennai</p>
+
+          <a class="btn-apply" href="#">Apply Now</a>
+        </li>
+
+        <li class="job-card">
+          <div class="job-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>
+            </svg>
+          </div>
+
+          <h4 class="job-title">Quality Surveyor</h4>
+          <p class="job-loc">Chennai</p>
+
+          <a class="btn-apply" href="#">Apply Now</a>
+        </li>
+         <li class="job-card">
+          <div class="job-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>
+            </svg>
+          </div>
+
+          <h4 class="job-title">Humar Resources</h4>
+          <p class="job-loc">Chennai</p>
+
+          <a class="btn-apply" href="#">Apply Now</a>
+        </li>
+
+        <li class="job-card">
+          <div class="job-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>
+            </svg>
+          </div>
+
+          <h4 class="job-title">Other</h4>
+          <p class="job-loc">Chennai</p>
+
+          <a class="btn-apply" href="#">Apply Now</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <main class="media-section">
+    <div class="container">
+
+      <section class="media-grid" aria-labelledby="media-heading">
+        <!-- Left: image mosaic -->
+        <div class="mosaic" role="list" aria-label="Company events photos">
+          <figure class="m1" role="listitem">
+            <img src="flowers.jpg" alt="Event photo 1">
+          </figure>
+
+          <figure class="m2" role="listitem">
+            <img src="OIP.jfif" alt="Event photo 2">
+          </figure>
+
+          <figure class="m3" role="listitem">
+            <img src="OIP (1).jfif" alt="Event photo 3">
+          </figure>
+
+          <figure class="m4" role="listitem">
+            <img src="team3.jpg" alt="Event photo 4">
+          </figure>
+        </div>
+
+        <!-- Right: heading + description -->
+        <aside class="media-copy" aria-labelledby="media-heading">
+          <h2 id="media-heading">Make your Dreams Fulfill</h2>
+          <p class="lead">
+            Celebrating milestones, sharing moments.
+            Explore the media stories that highlight our journey of excellence.
+          </p>
+        </aside>
+      </section>
+
+    </div>
+  </main>
+   <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <div class="logo">
+        <img src="logo.png" alt="logo" class="logo-img" />
+        </div>
+        <div class="brand-title">Magizh Builders</div>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pricing</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence agreement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col contact">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-line">
+            <span class="icon">📍</span>
+            <span>39, Kodambakkam Road, Ethiraj Nagar, West mambalam,<br/>Chennai - 600033, Tamilnadu, India.</span>
+          </li>
+          <li class="contact-line">
+            <span class="icon">📞</span>
+            <a href="tel:+91123456789">+91 123 456 789</a>
+          </li>
+          <li class="contact-line">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@magizhbuilders.com">Info@magizhbuilders.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+    
+</body>
+</html>

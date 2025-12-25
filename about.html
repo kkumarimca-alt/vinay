@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Builders Website</title>
+    <style>
+            :root{
+  --nav-bg: #0f4a60;        
+  --accent: #2237b0;        
+  --accent-2: #1f3f60;
+  --muted: #8d8d8d;
+  --radius: 14px;
+  --container-w: 1120px;
+  --gutter: 24px;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:#111;
+  line-height:1.4;
+  background:#fff;
+}
+
+/* container */
+.container{
+  max-width:var(--container-w);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* header / nav */
+.site-header{
+  background:var(--nav-bg);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+}
+.logo-img{height:48px}
+/* nav */
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  color: #fff;
+}
+.main-nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  padding:6px 8px;
+}
+.main-nav .nav-link:hover{color:#fff}
+.nav-cta{
+  color:#fff;
+  background:transparent;
+  padding:10px 14px;
+  border-radius:8px;
+  border:2px solid transparent;
+  text-decoration:none;
+  font-weight:700;
+}
+.nav-cta--alt{
+  margin-left:6px;
+  background:transparent;
+  border:2px solid rgba(255,255,255,0.18);
+  padding:8px 14px;
+  border-radius:10px;
+}
+.nav-cta:hover, .nav-cta--alt:hover{
+  opacity:0.95;
+}
+:root{
+  --max-width:1200px;
+  --page-pad:28px;
+  --accent:#0b2b45;
+  --muted:#6b6f74;
+  --container-pad:24px;
+  --title-font: "Abril Fatface", serif;
+  --ui-font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ui-font);
+  color:#111;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:460px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image:url(iStock-1460762245-1030x693-1.jpg);
+  background-size:cover;
+  background-position:center;
+  filter: contrast(.95) saturate(.95);
+  z-index:0;
+
+}
+.hero-inner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:28px var(--page-pad);
+}
+.hero-title{
+  margin:0;
+  color:#fff;
+  font-family:var(--title-font);
+  font-size:56px;
+  line-height:1.02;
+  text-align:right;
+  text-shadow:0 4px 14px rgba(0,0,0,0.25);
+  letter-spacing:1px;
+}
+
+/* MAIN LAYOUT */
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 var(--page-pad);
+
+}
+
+/* lead section */
+.lead{
+  padding:44px 0 20px;
+}
+.lead-title{
+  margin:10px 0 8px;
+  font-size:40px;
+  font-weight:700;
+  text-align:left;
+}
+.lead-copy{
+  margin:0 0 28px;
+  color:var(--muted);
+  font-size:18px;
+  max-width:920px;
+  line-height:1.6;
+}
+
+/* large centered image under the intro */
+.lead-image-wrap{
+  display:flex;
+  justify-content:center;
+  margin-top:24px;
+}
+.lead-image{
+  width:560px;
+  max-width:100%;
+  height:auto;
+  display:block;
+  border-radius:12px;
+  box-shadow: 0 8px 24px rgba(10,20,30,0.06);
+  object-fit:cover;
+}
+
+/* core values list */
+.core-values{
+  padding:36px 0 56px;
+}
+.value{
+  padding:28px 0;
+}
+.value h3{
+  margin:0 0 12px;
+  font-size:32px;
+  font-weight:700;
+}
+.value p{
+  margin:0;
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.7;
+  max-width:1100px;
+}
+
+/* thin divider between sections */
+.section-divider{
+  border:0;
+  height:1px;
+  background:linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,0.04));
+  margin:8px 0 24px;
+}
+:root{
+  --max-width:1200px;
+  --page-pad:28px;
+  --dark-bg:#0f1113;     /* gallery backdrop */
+  --card-bg:#111214;
+  --muted:#cfcfcf;
+  --accent:#ffffff;
+  --title-font: "Abril Fatface", serif;
+  --ui-font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Reset basics */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ui-font);
+  color:#111;
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Section header */
+.portfolio-section{
+  padding:48px var(--page-pad) 64px;
+}
+.section-header{
+  max-width:var(--max-width);
+  margin:0 auto 26px;
+  text-align:center;
+}
+.section-header h1{
+  margin:0 0 8px;
+  font-family:var(--title-font);
+  font-size:42px;
+  letter-spacing:0.5px;
+  color:#111;
+}
+.section-header .lead{
+  margin:0;
+  color:var(--muted);
+  font-size:18px;
+}
+
+/* Gallery container with dark band */
+.portfolio-gallery{
+  background: linear-gradient(180deg, rgba(10,12,15,1) 0%, rgba(18,20,22,1) 100%);
+  padding:36px var(--page-pad) 56px;
+  border-radius:8px;
+  box-shadow: 0 12px 40px rgba(6,8,10,0.25);
+}
+.gallery-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:28px;
+  align-items:end; /* align caption baseline */
+}
+
+/* Card / image style */
+.card{
+  position:relative;
+  margin:0;
+  overflow:visible;
+  text-align:center;
+}
+.card img{
+  display:block;
+  width:100%;
+  height:420px; /* same visual height as screenshot */
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+  transition: transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .25s ease;
+  will-change: transform;
+  transform-origin:center;
+  border: 6px solid rgba(255,255,255,0.04);
+}
+
+/* Caption sits visually overlapping the bottom of the image */
+.card-caption{
+  position:relative;
+  margin-top:12px;
+  font-size:28px;
+  font-weight:700;
+  color:var(--accent);
+  text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.35) 100%);
+  display:inline-block;
+  padding:12px 10px;
+  border-radius:6px;
+}
+
+/* Hover effect */
+.card:hover img{
+  transform: scale(1.03);
+  box-shadow: 0 20px 44px rgba(0,0,0,0.65);
+}
+
+/* Make last row captions sit slightly lower to match screenshot vibe */
+.gallery-inner > .card:nth-child(1) .card-caption,
+.gallery-inner > .card:nth-child(2) .card-caption,
+.gallery-inner > .card:nth-child(3) .card-caption,
+.gallery-inner > .card:nth-child(4) .card-caption{
+  /* intentionally left for consistent look */
+}
+
+/* Responsiveness */
+@media (max-width:1100px){
+  .gallery-inner{ grid-template-columns: repeat(2, 1fr); gap:22px; }
+  .card img{ height:360px; }
+  .card-caption{ font-size:24px; padding:10px 8px; }
+}
+@media (max-width:640px){
+  .portfolio-section{ padding:28px 16px 40px; }
+  .gallery-inner{ grid-template-columns: 1fr; gap:18px; }
+  .card img{ height:300px; border-radius:10px; }
+  .card-caption{ font-size:22px; padding:8px 10px; }
+  .section-header h1{ font-size:30px; }
+  .section-header .lead{ font-size:16px; }
+}
+
+/* small accessibility improvement: focus state for keyboard users */
+.card:focus-within img{ outline: 3px solid rgba(255,255,255,0.08); outline-offset:6px; }
+
+/* stats bar */
+.stats{
+  padding:36px 0 80px;
+}
+.stats-inner{
+  background: #0d1436;
+  color:#fff;
+  border-radius:12px;
+  display:flex;
+  gap:28px;
+  padding:26px 34px;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow: 0 10px 30px rgba(13,20,50,0.12);
+}
+.stat{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+}
+.stat-num{
+  font-weight:800;
+  font-size:36px;
+  margin-right:8px;
+  color:#ffffff;
+}
+.stat-label{
+  font-weight:500;
+  color:#e6eef8;
+  font-size:18px;
+}
+
+/* Responsive adjustments */
+@media (max-width:1100px){
+  .hero-title{font-size:44px; text-align:center}
+  .lead-title{font-size:36px; text-align:center}
+  .lead-copy{ text-align:center; margin-left:auto; margin-right:auto; }
+  .lead-image{ width:460px; }
+  .stats-inner{flex-direction:column; gap:12px; text-align:center}
+  .stat{justify-content:center}
+}
+
+@media (max-width:700px){
+  .hero{min-height:180px}
+  .hero-title{font-size:28px; padding-right:8px; text-align:center}
+  .lead-title{font-size:28px}
+  .lead-image{ width:100%; border-radius:10px }
+  .value h3{font-size:24px}
+  .value p{font-size:16px}
+  .stat-num{font-size:28px}
+  .stat-label{font-size:15px}
+  .stats-inner{padding:18px}
+}
+/* Footer */
+.site-footer{
+  background-color: #0b4f72;
+  color:#fff;
+  padding: 50px;
+  margin-top:36px;
+  height: 300px;
+}
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 280px 1fr 1fr 320px;
+  gap:28px;
+  align-items:start;
+}
+
+/* Brand column */
+.brand{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-title{
+  font-size:38px;
+  font-weight:700;
+}
+
+/* Footer column headings and lists */
+.footer-col h4{
+  margin:6px 0 14px;
+  font-size:28px;
+  font-weight:700;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.footer-col li{
+  margin:12px 0;
+  font-weight:400;
+}
+.footer-col a{
+  color: #e8f6f9;
+  text-decoration:none;
+}
+.footer-col a:hover{
+  text-decoration:underline;
+}
+
+/* contact column specifics */
+.contact .contact-line{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.contact .icon{
+  font-size:28px;
+  line-height:1;
+}
+
+/* responsive rules */
+@media (max-width:1100px){
+  .footer-inner{
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows:auto;
+  }
+  .testimonial-card{
+    flex-direction:column;
+  }
+  .video-wrap{
+    padding:18px;
+  }
+  .testimonial-info{
+    width:100%;
+    padding:28px;
+  }
+}
+
+@media (max-width:660px){
+  .section-title{font-size:32px}
+  .client-name{font-size:24px}
+  .brand-title{font-size:22px}
+  .footer-inner{grid-template-columns:1fr; gap:24px}
+  .video-frame{border-width:12px}
+  .testimonial-card{padding:16px}
+}
+    </style>
+</head>
+<body>
+          <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo"> 
+        <!-- replace with your logo image if you have one -->
+        <img src="logo.png" alt="logo" class="logo-img" />
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="career.html">Career</a>
+        <a href="about.html"class="active">About us</a>
+        <a href="contact.html">Contact us</a>
+        <a href="login.html" class="nav-cta">Login</a>
+        <a href="signup.html" class="nav-cta nav-cta--alt">Signup</a>
+      </nav>
+    </div>
+  </header>
+   <header class="hero" role="banner" aria-label="Company hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title">Building With Love, Growing with Trust</h1>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="lead">
+      <div class="container">
+        <h2 class="lead-title">Raising Standard with Every Projects</h2>
+        <p class="lead-copy">
+          We build every project on decades of trust, raising the bar high not only in quality but also in how people experience home.
+        </p>
+
+        <div class="lead-image-wrap">
+          <img class="lead-image" src="mission-C7l-Kpnq.jpg" alt="Mission Vision Values">
+        </div>
+      </div>
+    </section>
+
+    <section class="core-values">
+      <div class="container">
+        <article class="value">
+          <h3>Mission</h3>
+          <p>
+            To consistently exceed the expectations of our investors, corporate clients, and consumers by delivering longer‑lasting,
+            higher‑quality construction with a focus on transparency, improved specifications, timely delivery, and unwavering professionalism.
+          </p>
+        </article>
+
+        <hr class="section-divider" />
+
+        <article class="value">
+          <h3>Vision</h3>
+          <p>
+            To be a leading real estate developer, setting new benchmarks for top‑notch projects and concepts across all markets,
+            propelling the development of contemporary India, while creating outstanding value for our investors and clients.
+          </p>
+        </article>
+
+        <hr class="section-divider" />
+
+        <article class="value">
+          <h3>Values</h3>
+          <p>
+            We build residential masterpieces with the same love and detail we would devote to our own homes, emphasizing quality,
+            standardization & attention to detail. Grounded in sound cultural values from the very beginning, we make sure each project is
+            a reflection of the integrity that defines us.
+          </p>
+        </article>
+
+        <hr class="section-divider" />
+
+        <article class="value">
+          <h3>Passion</h3>
+          <p>
+            We pour our heart and soul in constructing homes that our customers will love forever. Supported by state-of-the-art research, the most
+            advanced technologies, and flawless materials,we strive to provide homes that inspire warmth,comfort,and enduring luxury.
+          </p>
+        </article>
+      </div>
+    </section>
+     <main class="portfolio-section">
+    <header class="section-header">
+      <h1>What We Bring To Life</h1>
+      <p class="lead">
+        Magizh Builders is committed to providing its clients with a comprehensive portfolio for all their real-estate needs.
+      </p>
+    </header>
+
+    <section class="portfolio-gallery" aria-label="Project types gallery">
+      <div class="gallery-inner">
+        <figure class="card">
+          <img src="offerings-1-ePVJEFBZ.jpg" alt="Residential project">
+          <figcaption class="card-caption">Residential</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img src="offerings-3-D2sD0ZPl.jpg" alt="Plotted land">
+          <figcaption class="card-caption">Plotted Land</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img src="offerings-2-DhacZgL1.jpg" alt="IT company building">
+          <figcaption class="card-caption">IT Company</figcaption>
+        </figure>
+
+        <figure class="card">
+          <img src="offerings-4-CjrBu9AX.jpg" alt="Hospitality project">
+          <figcaption class="card-caption">Hospitality</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats-inner" role="list" aria-label="Key statistics">
+          <div class="stat" role="listitem">
+            <span class="stat-num">22+</span>
+            <span class="stat-label">Years of Experience</span>
+          </div>
+
+          <div class="stat" role="listitem">
+            <span class="stat-num">1000+</span>
+            <span class="stat-label">Happy Families</span>
+          </div>
+
+          <div class="stat" role="listitem">
+            <span class="stat-num">1 Million +</span>
+            <span class="stat-label">area developed</span>
+          </div>
+
+          <div class="stat" role="listitem">
+            <span class="stat-num">300+</span>
+            <span class="stat-label">Projects Built</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+   <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <div class="logo">
+        <img src="logo.png" alt="logo" class="logo-img" />
+        </div>
+        <div class="brand-title">Magizh Builders</div>
+      </div>
+
+      <nav class="footer-col">
+        <h4>Pricing</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Add Properties</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Licence agreement</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col contact">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-line">
+            <span class="icon">📍</span>
+            <span>39, Kodambakkam Road, Ethiraj Nagar, West mambalam,<br/>Chennai - 600033, Tamilnadu, India.</span>
+          </li>
+          <li class="contact-line">
+            <span class="icon">📞</span>
+            <a href="tel:+91123456789">+91 123 456 789</a>
+          </li>
+          <li class="contact-line">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@magizhbuilders.com">Info@magizhbuilders.com</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+    
+
+    
+</body>
+</html>
